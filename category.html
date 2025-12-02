@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ category.name }}</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+        <h3>{{ product.name }}</h3>
+        <p>Price: ₹{{ product.price }}</p>
+        <p>Stock: {{ product.stock }}</p>
+    </div>
+    {% empty %}
+    <p>No products available in this category.</p>
+    {% endfor %}
+</div>
+{% endblock %}

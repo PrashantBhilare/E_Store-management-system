@@ -1,0 +1,191 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Sale Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1515169067865-5387ec356754?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 400px;
+      color: #fff;
+    }
+    .hero-overlay {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-overlay h1 span {
+      color: #ffc107; /* yellow */
+    }
+    .hero-overlay p span {
+      font-weight: bold;
+    }
+    .hero-overlay .btn {
+      font-size: 1.2rem;
+      padding: 0.6rem 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #343a40, #212529);
+      color: #ddd;
+    }
+    footer a {
+      color: #ffc107;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+    footer .bi {
+      font-size: 1.3rem;
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold text-primary" href="{% url 'home' %}">SSMS</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <!-- Left Links -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+          </li>
+
+          <!-- Shop by Category Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Shop by Category
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
+              {% for cat in categories %}
+              <li>
+                <a class="dropdown-item" href="{% url 'category_products' cat.slug %}">
+                  {{ cat.name }}
+                </a>
+              </li>
+              {% empty %}
+              <li><span class="dropdown-item">No categories found</span></li>
+              {% endfor %}
+            </ul>
+          </li>
+        </ul>
+
+        <!-- Right Links -->
+        <ul class="navbar-nav ms-auto">
+          <!-- Cart -->
+          <li class="nav-item me-2">
+            <a class="btn btn-primary" href="{% url 'cart' %}">
+              🛒 Cart
+              {% if cart_count > 0 %}
+              <span class="badge bg-danger">{{ cart_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+          
+          <!-- Auth Links -->
+          {% if user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+              {{ user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="btn btn-outline-primary me-2" href="{% url 'login' %}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-primary" href="{% url 'register' %}">Register</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Messages -->
+  <div class="container mt-3">
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Page Content -->
+  <div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-5 py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <h5 class="text-warning">About Us</h5>
+          <p>We bring you the latest products at unbeatable prices. Shop with confidence and enjoy seamless delivery.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5 class="text-warning">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="/">🏠 Home</a></li>
+            <li><a href="/about">ℹ️ About Us</a></li>
+            <li><a href="/contact">📞 Contact</a></li>
+            <li><a href="/categories">🛍️ Categories</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5 class="text-warning">Stay Connected</h5>
+          <p>Follow us for offers & updates:</p>
+          <a href="#"><i class="bi bi-facebook text-primary"></i></a>
+          <a href="#"><i class="bi bi-twitter text-info"></i></a>
+          <a href="#"><i class="bi bi-instagram text-danger"></i></a>
+          <a href="#"><i class="bi bi-youtube text-danger"></i></a>
+        </div>
+      </div>
+      <hr class="border-light">
+      <p class="text-center mb-0">&copy; 2025 Online Shop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

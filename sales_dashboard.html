@@ -1,0 +1,9 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<h1>Sales Dashboard</h1>
+<p><strong>Total Orders:</strong> {{ total_orders }}</p>
+<p><strong>Total Revenue:</strong> ₹{{ total_revenue }}</p>
+<p><strong>Pending Orders:</strong> {{ pending_orders }}</p>
+<p><strong>Shipped Orders:</strong> {{ shipped_orders }}</p>
+<p><strong>Delivered Orders:</strong> {{ delivered_orders }}</p>
+{% endblock %}

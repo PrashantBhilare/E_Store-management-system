@@ -1,0 +1,33 @@
+{% extends 'store/main.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Total Sales: {{ total_sales }}</p>
+
+<div class="dashboard-container">
+    <h1>Sales Dashboard</h1>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards">
+        <div class="card">
+            <h3>Total Orders</h3>
+            <p>{{ total_orders }}</p>
+        </div>
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <p>₹{{ total_sales }}</p>
+        </div>
+        <div class="card">
+            <h3>Total Products</h3>
+            <p>{{ total_products }}</p>
+        </div>
+    </div>
+
+    <!-- Sales Chart -->
+    <div class="sales-chart">
+        <h3>Sales Overview</h3>
+        <canvas id="salesChart"></canvas>
+    </div>
+</div>
+{% endblock %}

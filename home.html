@@ -1,0 +1,93 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="container">
+
+  <!-- Welcome Note Section -->
+  
+    <!-- Welcome Note (Hero Section) -->
+  <div class="hero-section mb-5">
+    <div class="hero-overlay">
+      <h1 class="fw-bold display-4">Welcome to <span>Online Shop</span></h1>
+      <p class="lead">Your <span class="text-primary">one-stop destination</span> for shopping.</p>
+      <p class="fs-5"> Enjoy <span class="text-decoration">big discounts</span> & <span class="text-info">exclusive offers</span> today!</p>
+      <a href="#featured" class="btn btn-lg btn-warning fw-bold mt-3 shadow"> Start Shopping</a>
+    </div>
+  </div>
+
+
+
+  <!-- Featured Products Section -->
+  <div id="featured" class="row mb-4">
+    <div class="col-12">
+      <h2 class="mb-3">Featured Products</h2>
+    </div>
+    {% for product in products %}
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="card h-100 shadow-sm">
+        <img
+          src="{% if product.image %}{{ product.image.url }}{% else %}https://via.placeholder.com/400x300?text=No+Image{% endif %}"
+          class="card-img-top" alt="{{ product.name }}">
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title text-truncate">{{ product.name }}</h5>
+          <p class="card-text fw-bold text-success">₹{{ product.sale_price }}</p>
+          <a href="{% url 'product_detail' product.id %}" class="btn btn-sm btn-primary mt-auto">View</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
+  </div>
+
+  <!-- Shop by Category Section -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <h2 class="mb-3">Shop by Category</h2>
+    </div>
+    {% for cat in categories %}
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+      <a href="{% url 'category_products' cat.slug %}" class="text-decoration-none">
+        <div class="card text-center shadow-sm p-3 h-100">
+          <h5 class="card-title">{{ cat.name }}</h5>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <p>No categories found.</p>
+    {% endfor %}
+  </div>
+
+</div>
+
+<!-- Footer Section 
+<footer class="bg-dark text-light py-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <h5>About Us</h5>
+        <p>We bring you the latest products at unbeatable prices. Shop with confidence and enjoy seamless delivery.</p>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="/" class="text-light text-decoration-none">Home</a></li>
+          <li><a href="/about" class="text-light text-decoration-none">About Us</a></li>
+          <li><a href="/contact" class="text-light text-decoration-none">Contact</a></li>
+          <li><a href="/categories" class="text-light text-decoration-none">Shop by Category</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-3">
+        <h5>Stay Connected</h5>
+        <p>Follow us on social media for offers & updates.</p>
+        <a href="#" class="text-light me-2"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-light me-2"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-light"><i class="bi bi-instagram"></i></a>
+      </div>
+    </div>
+    <hr class="border-light">
+    <p class="text-center mb-0">&copy; 2025 Online Shop. All rights reserved.</p>
+  </div>
+</footer>-->
+{% endblock %}
